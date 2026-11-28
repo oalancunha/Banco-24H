@@ -1,6 +1,7 @@
 import tkinter as tk
 from datetime import datetime
 from tkinter import ttk, messagebox
+import tkinter.font as tkfont
 
 COR_FUNDO = "#f4f6f9"
 COR_HEADER = "#102a43"
@@ -84,9 +85,21 @@ class InterfaceBanco24H:
         self.root = root
         self.conta_logada = None  # sessão: conta autenticada (None = ninguém logado)
 
-        self.root.title("Sistema Caixa 24h")
-        self.root.geometry("750x600")
+        self.root.title("Banco-24H")
+        self.root.geometry("1050x750")
+        self.root.minsize(900, 650)
         self.root.configure(bg=COR_FUNDO)
+
+        # Aumenta as fontes padrão do Tkinter
+        for nome in (
+            "TkDefaultFont",
+            "TkTextFont",
+            "TkMenuFont",
+            "TkHeadingFont",
+            "TkCaptionFont"
+        ):
+            fonte = tkfont.nametofont(nome)
+            fonte.configure(size=12)
 
         # Estilização
         self.style = ttk.Style()
